@@ -16,10 +16,7 @@
       { "runtime": "node --version" }
     ],
     // By default, all projects depend on the whole workspace configuration and their own source code
-    "default": [
-      "{projectRoot}/**/*",
-      "sharedGlobals"
-    ],
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
     // Usual input for the build targets. It excludes test files, mocks, and other non-production files. This should be overridden in projects that have different test files
     "production": [
       "!{projectRoot}/**/*.spec.*",
@@ -67,9 +64,7 @@
         { "dependentTasksOutputFiles": "**/*", "transitive": true },
         "default"
       ],
-      "dependsOn": [
-        "^build"
-      ]
+      "dependsOn": ["^build"]
     },
     "test:unit": {
       "cache": true,
@@ -78,9 +73,7 @@
         "default"
       ],
       "outputs": ["{projectRoot}/coverage"],
-      "dependsOn": [
-        "^build"
-      ]
+      "dependsOn": ["^build"]
     },
     "build": {
       "cache": true,
@@ -89,9 +82,7 @@
         "default",
         "production"
       ],
-      "dependsOn": [
-        "^build"
-      ],
+      "dependsOn": ["^build"],
       "outputs": [
         "{projectRoot}/dist",
         "{projectRoot}/package.json",
@@ -107,10 +98,7 @@
         { "dependentTasksOutputFiles": "**/*", "transitive": true },
         "default"
       ],
-      "dependsOn": [
-        "build",
-        "^build"
-      ]
+      "dependsOn": ["build", "^build"]
     },
     "check:all": {
       "dependsOn": [

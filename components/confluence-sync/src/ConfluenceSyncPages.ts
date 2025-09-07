@@ -54,7 +54,7 @@ export const ConfluenceSyncPages: ConfluenceSyncPagesConstructor = class Conflue
     logLevel,
     url,
     spaceId,
-    personalAccessToken,
+    authorization,
     dryRun,
     syncMode,
     rootPageId,
@@ -65,7 +65,7 @@ export const ConfluenceSyncPages: ConfluenceSyncPagesConstructor = class Conflue
     this._confluenceClient = new CustomConfluenceClient({
       url,
       spaceId,
-      personalAccessToken,
+      authorization,
       logger: this._logger.namespace("confluence"),
       dryRun,
     });

@@ -46,7 +46,12 @@ describe("confluenceSyncPages", () => {
 
   beforeEach(() => {
     confluenceSynchronizer = new ConfluenceSyncPages({
-      personalAccessToken: "foo-token",
+      authorization: {
+        basic: {
+          email: "foo@email.com",
+          apiToken: "token",
+        },
+      },
       spaceId: "foo-space-id",
       rootPageId: "foo-root-id",
       url: "foo-url",
@@ -108,7 +113,12 @@ describe("confluenceSyncPages", () => {
       expect(
         () =>
           new ConfluenceSyncPages({
-            personalAccessToken: "foo-token",
+            authorization: {
+              basic: {
+                email: "foo@email.com",
+                apiToken: "token",
+              },
+            },
             spaceId: "foo-space-id",
             rootPageId: "foo-root-id",
             url: "foo-url",
@@ -496,7 +506,12 @@ describe("confluenceSyncPages", () => {
 
     it("should have silent log level by default", async () => {
       const confluenceSynchronizer2 = new ConfluenceSyncPages({
-        personalAccessToken: "foo-token",
+        authorization: {
+          basic: {
+            email: "foo@email.com",
+            apiToken: "token",
+          },
+        },
         spaceId: "foo-space-id",
         rootPageId: "foo-root-id",
         url: "foo-url",
@@ -511,7 +526,12 @@ describe("confluenceSyncPages", () => {
 
       beforeEach(() => {
         confluenceSynchronizer = new ConfluenceSyncPages({
-          personalAccessToken: "foo-token",
+          authorization: {
+            basic: {
+              email: "foo@email.com",
+              apiToken: "token",
+            },
+          },
           spaceId: "foo-space-id",
           syncMode: SyncModes.ID,
           url: "foo-url",
@@ -546,7 +566,12 @@ describe("confluenceSyncPages", () => {
 
       it("should fail if rootPageId is provided", async () => {
         confluenceSynchronizer = new ConfluenceSyncPages({
-          personalAccessToken: "foo-token",
+          authorization: {
+            basic: {
+              email: "foo@email.com",
+              apiToken: "token",
+            },
+          },
           spaceId: "foo-space-id",
           syncMode: SyncModes.ID,
           url: "foo-url",
@@ -605,7 +630,12 @@ describe("confluenceSyncPages", () => {
 
       beforeEach(() => {
         confluenceSynchronizer = new ConfluenceSyncPages({
-          personalAccessToken: "foo-token",
+          authorization: {
+            basic: {
+              email: "foo@email.com",
+              apiToken: "token",
+            },
+          },
           spaceId: "foo-space-id",
           rootPageId: "foo-root-id",
           syncMode: SyncModes.FLAT,
@@ -682,7 +712,12 @@ describe("confluenceSyncPages", () => {
 
       it("should fail if rootPageId is not provided", async () => {
         confluenceSynchronizer = new ConfluenceSyncPages({
-          personalAccessToken: "foo-token",
+          authorization: {
+            basic: {
+              email: "foo@email.com",
+              apiToken: "token",
+            },
+          },
           spaceId: "foo-space-id",
           syncMode: SyncModes.FLAT,
           url: "foo-url",
@@ -754,7 +789,12 @@ describe("confluenceSyncPages", () => {
         expect(
           () =>
             new ConfluenceSyncPages({
-              personalAccessToken: "foo-token",
+              authorization: {
+                basic: {
+                  email: "foo@email.com",
+                  apiToken: "token",
+                },
+              },
               spaceId: "foo-space-id",
               syncMode: SyncModes.TREE,
               url: "foo-url",

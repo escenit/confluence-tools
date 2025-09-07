@@ -30,10 +30,30 @@ export interface ConfluencePage {
   children?: ConfluencePageBasicInfo[];
 }
 
+export type ConfluenceAuth =
+  | {
+      basic: {
+        email: string;
+        apiToken: string;
+      };
+    }
+  | {
+      jwt: {
+        issuer: string;
+        secret: string;
+        expiryTimeSeconds?: number;
+      };
+    }
+  | {
+      oauth2: {
+        accessToken: string;
+      };
+    };
+
 /** Config for creating a Confluence client */
 export interface ConfluenceClientConfig {
-  /** Confluence personal access token */
-  personalAccessToken: string;
+  /** Confluence Authorization */
+  authorization: ConfluenceAuth;
   /** Confluence url */
   url: string;
   /** Confluence space id */
@@ -49,7 +69,7 @@ export interface ConfluenceClientConstructor {
   /** Returns ConfluenceClient interface
    * @param config - Config for creating a Confluence client {@link ConfluenceClientConfig}.
    * @returns ConfluenceClient instance {@link ConfluenceClientInterface}.
-   * @example const confluenceClient = new ConfluenceClient({ personalAccessToken: "foo", url: "https://bar.com", spaceId: "CTO", parentPageId: "foo-page-id"});
+   * @example const confluenceClient = new ConfluenceClient({ authorization: "Basic foo", url: "https://bar.com", spaceId: "CTO", parentPageId: "foo-page-id"});
    */
   new (config: ConfluenceClientConfig): ConfluenceClientInterface;
 }

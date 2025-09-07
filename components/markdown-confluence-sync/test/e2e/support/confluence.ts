@@ -10,11 +10,38 @@ const README_PAGE_ID = process.env.CONFLUENCE_ROOT_PAGE_ID as string;
  * @returns New Confluence client
  */
 function createConfluenceClient() {
+  const authMode = process.env.CONFLUENCE_AUTH_MODE?.toLowerCase() || "basic";
+
+  let authentication;
+
+  switch (authMode) {
+    case "basic":
+      authentication = {
+        basic: {
+          email: process.env.CONFLUENCE_EMAIL as string,
+          apiToken: process.env.CONFLUENCE_API_TOKEN as string,
+        },
+      };
+      break;
+    case "jwt":
+      authentication = {
+        jwt: {
+          issuer: process.env.CONFLUENCE_JWT_ISSUER as string,
+          secret: process.env.CONFLUENCE_JWT_SECRET as string,
+          expiryTimeSeconds: process.env.CONFLUENCE_JWT_EXP
+            ? parseInt(process.env.CONFLUENCE_JWT_EXP)
+            : undefined,
+        },
+      };
+      break;
+
+    default:
+      throw new Error(`Unsupported authentication mode: ${authMode}`);
+  }
+
   return new ConfluenceClient({
     host: process.env.CONFLUENCE_URL as string,
-    authentication: {
-      personalAccessToken: process.env.CONFLUENCE_PAT as string,
-    },
+    authentication,
     apiPrefix: "/rest/",
   });
 }
@@ -26,11 +53,10 @@ function createConfluenceClient() {
  */
 async function getPageContent(id: string) {
   const client = createConfluenceClient();
-  const content = await client.content.getContentById({
+  return await client.content.getContentById({
     id,
     expand: ["body.view", "children.page"],
   });
-  return content;
 }
 
 /**

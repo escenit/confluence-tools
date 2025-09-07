@@ -1,15 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
-  ],
+  "extends": ["config:recommended"],
   "constraints": {
     "pnpm": "9.4.0",
     "node": "22.4.0"
   },
-  "baseBranches": [
-    "release"
-  ],
+  "baseBranches": ["release"],
   "automerge": true,
   "platformAutomerge": true,
   "automergeStrategy": "squash",
@@ -25,32 +21,19 @@
     {
       "groupName": "all patch and minor dependencies",
       "groupSlug": "all-patch-and-minor-dependencies",
-      "matchUpdateTypes": [
-        "patch",
-        "minor"
-      ],
-      "matchPackageNames": [
-        "*"
-      ]
+      "matchUpdateTypes": ["patch", "minor"],
+      "matchPackageNames": ["*"]
     },
     {
-      "matchDepTypes": [
-        "peerDependencies",
-        "engines"
-      ],
+      "matchDepTypes": ["peerDependencies", "engines"],
       "rangeStrategy": "widen"
     }
   ],
-  "labels": [
-    "dependencies",
-    "renovate"
-  ],
+  "labels": ["dependencies", "renovate"],
   "minimumReleaseAge": "5 days",
   "prHourlyLimit": 1,
   "prConcurrentLimit": 2,
   "timezone": "Europe/Madrid",
-  "schedule": [
-    "after 5pm every weekday"
-  ],
+  "schedule": ["after 5pm every weekday"],
   "dependencyDashboard": true
 }

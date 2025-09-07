@@ -27,4 +27,3 @@ This is a link:
 This is a paragraph with a footnote[^1].
 
 [^1]: This is a footnote.
-

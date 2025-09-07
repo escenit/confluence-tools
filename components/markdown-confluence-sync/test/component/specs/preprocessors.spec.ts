@@ -76,7 +76,9 @@ describe("preprocessor", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-parent-title",

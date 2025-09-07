@@ -7,6 +7,7 @@ import type {
   ConfluencePage,
   ConfluencePageBasicInfo,
   ConfluenceId,
+  ConfluenceAuth,
 } from "./confluence/CustomConfluenceClient.types";
 
 export enum SyncModes {
@@ -56,8 +57,8 @@ export interface ConfluenceSyncPagesConfig {
   spaceId: string;
   /** Confluence page under which all pages will be synced */
   rootPageId?: ConfluenceId;
-  /** Confluence personal access token */
-  personalAccessToken: string;
+  /** Confluence Authorization */
+  authorization: ConfluenceAuth;
   /** Log level */
   logLevel?: LogLevel;
   /** Dry run option */
@@ -71,7 +72,7 @@ export interface ConfluenceSyncPagesConstructor {
   /** Returns ConfluenceSyncPages interface
    * @param config - Config for creating a ConfluenceSyncPages interface {@link ConfluenceSyncPagesConfig}.
    * @returns ConfluenceSyncPages instance {@link ConfluenceSyncPagesInterface}.
-   * @example const confluenceSyncPages = new ConfluenceSyncPages({ personalAccessToken: "foo", url: "https://bar.com", spaceId: "CTO", rootPageId: "foo-root-id"});
+   * @example const confluenceSyncPages = new ConfluenceSyncPages({ authorization: "Basic foo", url: "https://bar.com", spaceId: "CTO", rootPageId: "foo-root-id"});
    */
   new (config: ConfluenceSyncPagesConfig): ConfluenceSyncPagesInterface;
 }

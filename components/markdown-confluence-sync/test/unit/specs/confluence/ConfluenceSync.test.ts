@@ -70,7 +70,11 @@ describe("confluenceSync", () => {
       ...CONFIG,
       confluence: {
         url: "foo",
-        personalAccessToken: "bar",
+        authorization: {
+          authMode: "Basic",
+          email: "bar@email.com",
+          apiToken: "token",
+        },
         spaceKey: "baz",
         rootPageId: "foo-root-id",
       },
@@ -109,7 +113,7 @@ describe("confluenceSync", () => {
       );
     });
 
-    it("should fail if the personalAccessToken option is not defined", async () => {
+    it("should fail if the authorization option is not defined", async () => {
       // Arrange
       const confluenceSync = new ConfluenceSync(confluenceSyncOptions);
       await config.load({
@@ -122,7 +126,7 @@ describe("confluenceSync", () => {
       // Act
       // Assert
       await expect(async () => await confluenceSync.sync([])).rejects.toThrow(
-        "Confluence personal access token is required. Please set confluence.personalAccessToken option.",
+        "Confluence Authorization is required. Please set authorization option.",
       );
     });
 
@@ -133,7 +137,11 @@ describe("confluenceSync", () => {
         ...CONFIG,
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            authMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
         },
       });
 
@@ -151,7 +159,11 @@ describe("confluenceSync", () => {
         ...CONFIG,
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            AuthMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
           spaceKey: "baz",
         },
       });
@@ -176,7 +188,11 @@ describe("confluenceSync", () => {
         ...CONFIG,
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            AuthMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
           spaceKey: "baz",
           rootPageId: "foo-root-id",
         },
@@ -207,7 +223,11 @@ describe("confluenceSync", () => {
           ...CONFIG,
           confluence: {
             url: "foo",
-            personalAccessToken: "bar",
+            authorization: {
+              AuthMode: "Basic",
+              email: "bar@email.com",
+              apiToken: "token",
+            },
             spaceKey: "baz",
             rootPageId: "foo-root-id",
           },
@@ -240,7 +260,11 @@ describe("confluenceSync", () => {
         ...CONFIG,
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            AuthMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
           spaceKey: "baz",
           rootPageId: "foo-root-id",
         },
@@ -271,7 +295,11 @@ describe("confluenceSync", () => {
         mode: "flat",
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            AuthMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
           spaceKey: "baz",
         },
       });
@@ -305,7 +333,11 @@ describe("confluenceSync", () => {
         mode: "flat",
         confluence: {
           url: "foo",
-          personalAccessToken: "bar",
+          authorization: {
+            AuthMode: "Basic",
+            email: "bar@email.com",
+            apiToken: "token",
+          },
           spaceKey: "baz",
         },
       });

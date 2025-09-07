@@ -37,7 +37,12 @@ describe("customConfluenceClient class", () => {
     config = {
       spaceId: "foo-space-id",
       url: "foo-url",
-      personalAccessToken: "foo-token",
+      authorization: {
+        basic: {
+          email: "foo@email.com",
+          apiToken: "token",
+        },
+      },
       logger,
     };
     page = {

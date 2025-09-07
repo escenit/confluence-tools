@@ -5,13 +5,15 @@ sync_to_confluence: true
 ---
 
 # Code block
+
 ```javascript
 function foo() {
-    return 'bar';
+  return "bar";
 }
 ```
 
 # Mermaid Diagram
+
 ```mermaid
 graph LR
   A-->B

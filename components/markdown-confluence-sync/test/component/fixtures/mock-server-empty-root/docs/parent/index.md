@@ -10,7 +10,6 @@ sync_to_confluence: true
 ⭐ this is an admonition
 :::
 
-
 ## External Link
 
 This is a link:
@@ -26,11 +25,13 @@ This is a link:
 ## Mdx Code Block
 
 This is a mdx code block:
+
 ```mdx-code-block
     <h1>Mdx code block test</h1>
 ```
 
 ## Details
+
 <!-- eslint-disable-next-line markdown/no-html -->
 <details><summary>Details</summary>
 ```markdown
@@ -45,4 +46,3 @@ This is a mdx code block:
 This is a paragraph with a footnote[^1].
 
 [^1]: This is a footnote.
-

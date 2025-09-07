@@ -90,9 +90,23 @@ To run tests locally, it requires the following environment variables to be set,
 
 ```txt .env
 CONFLUENCE_URL=https://your-confluence-url.net
-CONFLUENCE_PAT=******
 CONFLUENCE_README_PAGE_ID=page-id-of-the-readme-page
 CONFLUENCE_SPACE_KEY=confluence-space-key
+
+# Select one of the modes below
+CONFLUENCE_AUTH_MODE=basic   # or: oauth2 | jwt
+
+# --- If using BASIC auth ---
+CONFLUENCE_EMAIL=your-user@example.com
+CONFLUENCE_API_TOKEN=your-api-token
+
+# --- If using OAUTH2 bearer ---
+# CONFLUENCE_ACCESS_TOKEN=your-oauth2-access-token
+
+# --- If using JWT (Connect app) ---
+# CONFLUENCE_JWT_ISSUER=your-app-key
+# CONFLUENCE_JWT_SECRET=your-secret
+# CONFLUENCE_JWT_EXP=180
 ```
 
 Then, you should first run the synchronization with:
@@ -109,7 +123,7 @@ pnpm nx test:e2e markdown-confluence-sync
 
 ### Build
 
-This command generates the library into the `dist` directory. __Note that other components in the repository won't be able to use the library until this command is executed.__
+This command generates the library into the `dist` directory. **Note that other components in the repository won't be able to use the library until this command is executed.**
 
 ```sh
 pnpm nx build markdown-confluence-sync

@@ -4,16 +4,15 @@
 import type { LoggerInterface } from "@mocks-server/logger";
 import type { Models } from "confluence.js";
 import { ConfluenceClient } from "confluence.js";
-import axios from "axios";
 
-import type {
+import {
   Attachments,
   ConfluenceClientConfig,
   ConfluenceClientConstructor,
   ConfluenceClientInterface,
+  ConfluenceId,
   ConfluencePage,
   ConfluencePageBasicInfo,
-  ConfluenceId,
   CreatePageParams,
 } from "./CustomConfluenceClient.types";
 import { AttachmentsNotFoundError } from "./errors/AttachmentsNotFoundError";
@@ -23,6 +22,8 @@ import { CreatePageError } from "./errors/CreatePageError";
 import { DeletePageError } from "./errors/DeletePageError";
 import { PageNotFoundError } from "./errors/PageNotFoundError";
 import { UpdatePageError } from "./errors/UpdatePageError";
+import axios from "axios";
+import { authHeader } from "../support/AuthHeader";
 
 const GET_CHILDREN_LIMIT = 100;
 
@@ -37,9 +38,7 @@ export const CustomConfluenceClient: ConfluenceClientConstructor = class CustomC
     this._config = config;
     this._client = new ConfluenceClient({
       host: config.url,
-      authentication: {
-        personalAccessToken: config.personalAccessToken,
-      },
+      authentication: config.authorization,
       apiPrefix: "/rest/",
     });
     this._logger = config.logger;
@@ -57,6 +56,7 @@ export const CustomConfluenceClient: ConfluenceClientConstructor = class CustomC
   ): Promise<Models.Content[]> {
     try {
       this._logger.silly(`Getting child pages of parent with id ${parentId}`);
+
       const response = await axios.get<Models.ContentChildren>(
         `${this._config.url}/rest/api/content/${parentId}/child`,
         {
@@ -67,7 +67,7 @@ export const CustomConfluenceClient: ConfluenceClientConstructor = class CustomC
           },
           headers: {
             accept: "application/json",
-            Authorization: `Bearer ${this._config.personalAccessToken}`,
+            Authorization: authHeader(this._config.authorization),
           },
         },
       );

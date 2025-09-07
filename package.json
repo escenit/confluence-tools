@@ -10,6 +10,8 @@
     "eslint": "eslint",
     "lint": "eslint *.* --no-warn-ignored",
     "lint:staged": "lint-staged",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "prepare": "husky install",
     "check:spell": "cspell *.* .husky/*.* .github/*.*"
   },
@@ -45,7 +47,7 @@
   "lint-staged": {
     "*.js": "eslint",
     "*.mjs": "eslint",
-    "*.cjs": "eslint",
+    "*.cjs": "eslint --fix",
     "*.json": "eslint",
     "*.md": "eslint",
     "*.*": "cspell --no-must-find-files"

@@ -93,7 +93,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-parent-title",
@@ -167,7 +169,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title] foo-child1-title",
@@ -202,7 +206,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title] foo-child2-title",
@@ -237,7 +243,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child1-title] foo-grandChild1-title",
@@ -272,7 +280,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child2-title] foo-grandChild3-title",
@@ -307,7 +317,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(emptyCategoryRequest?.url).toBe("/rest/api/content");
           expect(emptyCategoryRequest?.method).toBe("POST");
           expect(emptyCategoryRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(emptyCategoryRequest?.body).toEqual({
             type: "page",
@@ -336,7 +346,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child3-title] foo-grandChild5-title",
@@ -373,7 +385,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(categoryWithSlug?.url).toBe("/rest/api/content");
           expect(categoryWithSlug?.method).toBe("POST");
           expect(categoryWithSlug?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(categoryWithSlug?.body).toEqual({
             type: "page",
@@ -407,7 +419,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(subCategoryWithSlugRequest?.url).toBe("/rest/api/content");
           expect(subCategoryWithSlugRequest?.method).toBe("POST");
           expect(subCategoryWithSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(subCategoryWithSlugRequest?.body).toEqual({
             type: "page",
@@ -441,7 +453,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageWithSlugRequest?.url).toBe("/rest/api/content");
           expect(pageWithSlugRequest?.method).toBe("POST");
           expect(pageWithSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(pageWithSlugRequest?.body).toEqual({
             type: "page",
@@ -477,7 +489,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(categoryWithSlug?.url).toBe("/rest/api/content");
           expect(categoryWithSlug?.method).toBe("POST");
           expect(categoryWithSlug?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(categoryWithSlug?.body).toEqual({
             type: "page",
@@ -511,7 +523,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageWithoutSlugRequest?.url).toBe("/rest/api/content");
           expect(pageWithoutSlugRequest?.method).toBe("POST");
           expect(pageWithoutSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(pageWithoutSlugRequest?.body).toEqual({
             type: "page",
@@ -548,7 +560,7 @@ describe("markdown-confluence-sync binary", () => {
             expect(firstPageWithSameTitle?.url).toBe("/rest/api/content");
             expect(firstPageWithSameTitle?.method).toBe("POST");
             expect(firstPageWithSameTitle?.headers?.authorization).toBe(
-              "Bearer foo-token",
+              "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
             );
             expect(firstPageWithSameTitle?.body).toEqual({
               type: "page",
@@ -583,7 +595,7 @@ describe("markdown-confluence-sync binary", () => {
             expect(secondPageWithSameTitle?.url).toBe("/rest/api/content");
             expect(secondPageWithSameTitle?.method).toBe("POST");
             expect(secondPageWithSameTitle?.headers?.authorization).toBe(
-              "Bearer foo-token",
+              "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
             );
             expect(secondPageWithSameTitle?.body).toEqual({
               type: "page",
@@ -668,7 +680,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-parent-title",
@@ -742,7 +756,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title] foo-child1-title",
@@ -777,7 +793,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title] foo-child2-title",
@@ -812,7 +830,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child1-title] foo-grandChild1-title",
@@ -847,7 +867,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child2-title] foo-grandChild3-title",
@@ -882,7 +904,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(emptyCategoryRequest?.url).toBe("/rest/api/content");
           expect(emptyCategoryRequest?.method).toBe("POST");
           expect(emptyCategoryRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(emptyCategoryRequest?.body).toEqual({
             type: "page",
@@ -911,7 +933,9 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageRequest).toBeDefined();
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "[foo-parent-title][foo-child3-title] foo-grandChild5-title",
@@ -948,7 +972,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(categoryWithSlug?.url).toBe("/rest/api/content");
           expect(categoryWithSlug?.method).toBe("POST");
           expect(categoryWithSlug?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(categoryWithSlug?.body).toEqual({
             type: "page",
@@ -982,7 +1006,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(subCategoryWithSlugRequest?.url).toBe("/rest/api/content");
           expect(subCategoryWithSlugRequest?.method).toBe("POST");
           expect(subCategoryWithSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(subCategoryWithSlugRequest?.body).toEqual({
             type: "page",
@@ -1016,7 +1040,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageWithSlugRequest?.url).toBe("/rest/api/content");
           expect(pageWithSlugRequest?.method).toBe("POST");
           expect(pageWithSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(pageWithSlugRequest?.body).toEqual({
             type: "page",
@@ -1052,7 +1076,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(categoryWithSlug?.url).toBe("/rest/api/content");
           expect(categoryWithSlug?.method).toBe("POST");
           expect(categoryWithSlug?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(categoryWithSlug?.body).toEqual({
             type: "page",
@@ -1086,7 +1110,7 @@ describe("markdown-confluence-sync binary", () => {
           expect(pageWithoutSlugRequest?.url).toBe("/rest/api/content");
           expect(pageWithoutSlugRequest?.method).toBe("POST");
           expect(pageWithoutSlugRequest?.headers?.authorization).toBe(
-            "Bearer foo-token",
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
           );
           expect(pageWithoutSlugRequest?.body).toEqual({
             type: "page",
@@ -1123,7 +1147,7 @@ describe("markdown-confluence-sync binary", () => {
             expect(firstPageWithSameTitle?.url).toBe("/rest/api/content");
             expect(firstPageWithSameTitle?.method).toBe("POST");
             expect(firstPageWithSameTitle?.headers?.authorization).toBe(
-              "Bearer foo-token",
+              "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
             );
             expect(firstPageWithSameTitle?.body).toEqual({
               type: "page",
@@ -1158,7 +1182,7 @@ describe("markdown-confluence-sync binary", () => {
             expect(secondPageWithSameTitle?.url).toBe("/rest/api/content");
             expect(secondPageWithSameTitle?.method).toBe("POST");
             expect(secondPageWithSameTitle?.headers?.authorization).toBe(
-              "Bearer foo-token",
+              "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
             );
             expect(secondPageWithSameTitle?.body).toEqual({
               type: "page",
@@ -1286,7 +1310,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[foo-parent-title] foo-child3-title",
@@ -1321,7 +1347,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[foo-parent-title][foo-child2-title] foo-grandChild3-title",
@@ -1360,7 +1388,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content/foo-child1-id");
         expect(pageRequest?.method).toBe("PUT");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[foo-parent-title] foo-child1-title",
@@ -1399,7 +1429,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content/foo-grandChild2-id");
         expect(pageRequest?.method).toBe("DELETE");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({});
       });
 
@@ -1414,7 +1446,9 @@ describe("markdown-confluence-sync binary", () => {
           "/rest/api/content/foo-grandChild1-attachment-id",
         );
         expect(pageRequest?.method).toBe("DELETE");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({});
       });
 
@@ -1433,7 +1467,9 @@ describe("markdown-confluence-sync binary", () => {
           "/rest/api/content/foo-parent-id/child/attachment",
         );
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.headers?.["x-atlassian-token"]).toBe("no-check");
         expect(pageRequest?.headers?.["content-type"]).toContain(
           "multipart/form-data",
@@ -1475,7 +1511,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "Confluence title",
@@ -1509,7 +1547,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[Confluence title][foo-child1-title] Confluence grandChild 1",
@@ -1570,7 +1610,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "Confluence title",
@@ -1604,7 +1646,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[Confluence title][foo-child1-title] Confluence grandChild 1",
@@ -1670,7 +1714,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "Confluence title",
@@ -1704,7 +1750,9 @@ describe("markdown-confluence-sync binary", () => {
         expect(pageRequest).toBeDefined();
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "[Confluence title][foo-child1-title] Confluence grandChild 1",

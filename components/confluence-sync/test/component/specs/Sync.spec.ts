@@ -43,7 +43,12 @@ describe("confluence-sync-pages library", () => {
 
     beforeAll(async () => {
       confluenceSyncPages = new ConfluenceSyncPages({
-        personalAccessToken: "foo-token",
+        authorization: {
+          basic: {
+            email: "foo@email.com",
+            apiToken: "token",
+          },
+        },
         spaceId: "foo-space-id",
         rootPageId: "foo-root-id",
         url: "http://127.0.0.1:3100",
@@ -74,7 +79,9 @@ describe("confluence-sync-pages library", () => {
 
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-parent-title",
@@ -103,7 +110,9 @@ describe("confluence-sync-pages library", () => {
 
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-child1-title",
@@ -132,7 +141,9 @@ describe("confluence-sync-pages library", () => {
 
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-child2-title",
@@ -161,7 +172,9 @@ describe("confluence-sync-pages library", () => {
 
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-grandChild1-title",
@@ -190,7 +203,9 @@ describe("confluence-sync-pages library", () => {
 
         expect(pageRequest?.url).toBe("/rest/api/content");
         expect(pageRequest?.method).toBe("POST");
-        expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+        expect(pageRequest?.headers?.authorization).toBe(
+          "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+        );
         expect(pageRequest?.body).toEqual({
           type: "page",
           title: "foo-grandChild3-title",
@@ -244,7 +259,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-child2-title",
@@ -277,7 +294,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content/foo-parent-id");
           expect(pageRequest?.method).toBe("PUT");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-parent-title",
@@ -310,7 +329,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content/foo-grandChild2-id");
           expect(pageRequest?.method).toBe("DELETE");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({});
         });
 
@@ -324,7 +345,9 @@ describe("confluence-sync-pages library", () => {
             "/rest/api/content/foo-grandChild1-attachment-id",
           );
           expect(pageRequest?.method).toBe("DELETE");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({});
         });
 
@@ -342,7 +365,9 @@ describe("confluence-sync-pages library", () => {
             "/rest/api/content/foo-grandChild3-id/child/attachment",
           );
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.headers["x-atlassian-token"]).toBe("no-check");
           expect(pageRequest?.headers["content-type"]).toContain(
             "multipart/form-data",
@@ -603,7 +628,12 @@ describe("confluence-sync-pages library", () => {
       describe("when passing two pages with id", () => {
         beforeAll(async () => {
           confluenceSyncPages = new ConfluenceSyncPages({
-            personalAccessToken: "foo-token",
+            authorization: {
+              basic: {
+                email: "foo@email.com",
+                apiToken: "token",
+              },
+            },
             spaceId: "foo-space-id",
             syncMode: SyncModes.FLAT,
             url: "http://127.0.0.1:3100",
@@ -625,7 +655,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content/foo-page-1-id");
           expect(pageRequest?.method).toBe("PUT");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-page-1-title",
@@ -667,7 +699,12 @@ describe("confluence-sync-pages library", () => {
       describe("when passing one page with id", () => {
         beforeAll(async () => {
           confluenceSyncPages = new ConfluenceSyncPages({
-            personalAccessToken: "foo-token",
+            authorization: {
+              basic: {
+                email: "foo@email.com",
+                apiToken: "token",
+              },
+            },
             spaceId: "foo-space-id",
             syncMode: SyncModes.FLAT,
             url: "http://127.0.0.1:3100",
@@ -702,7 +739,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content");
           expect(pageRequest?.method).toBe("POST");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-page-3-title",
@@ -728,7 +767,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content/foo-page-1-id");
           expect(pageRequest?.method).toBe("PUT");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
           expect(pageRequest?.body).toEqual({
             type: "page",
             title: "foo-page-1-title",
@@ -749,7 +790,9 @@ describe("confluence-sync-pages library", () => {
 
           expect(pageRequest?.url).toBe("/rest/api/content/foo-page-2-id");
           expect(pageRequest?.method).toBe("DELETE");
-          expect(pageRequest?.headers?.authorization).toBe("Bearer foo-token");
+          expect(pageRequest?.headers?.authorization).toBe(
+            "Basic Zm9vQGVtYWlsLmNvbTp0b2tlbg==",
+          );
         });
       });
     });

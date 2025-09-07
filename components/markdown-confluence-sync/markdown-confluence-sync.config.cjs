@@ -1,15 +1,41 @@
 require("dotenv").config();
 
-if (
-  !process.env.CONFLUENCE_URL ||
-  !process.env.CONFLUENCE_PAT ||
-  !process.env.CONFLUENCE_SPACE_KEY ||
-  !process.env.CONFLUENCE_ROOT_PAGE_ID ||
-  !process.env.CONFLUENCE_README_ID
-) {
-  throw new Error(
-    "Please provide all required environment variables: CONFLUENCE_URL, CONFLUENCE_PAT, CONFLUENCE_SPACE_KEY, CONFLUENCE_ROOT_PAGE_ID, CONFLUENCE_README_ID",
-  );
+function mustGet(name) {
+  const v = process.env[name];
+  if (!v || !v.trim()) throw new Error(`Missing required env var: ${name}`);
+  return v;
+}
+
+function resolveAuth() {
+  const mode = (process.env.CONFLUENCE_AUTH_MODE || "basic").toLowerCase();
+
+  switch (mode) {
+    case "basic":
+      return {
+        basic: {
+          email: mustGet("CONFLUENCE_EMAIL"),
+          apiToken: mustGet("CONFLUENCE_API_TOKEN"),
+        },
+      };
+    case "jwt":
+      return {
+        jwt: {
+          issuer: mustGet("CONFLUENCE_JWT_ISSUER"),
+          secret: mustGet("CONFLUENCE_JWT_SECRET"),
+          expiryTimeSeconds: process.env.CONFLUENCE_JWT_EXP
+            ? parseInt(process.env.CONFLUENCE_JWT_EXP, 10)
+            : undefined,
+        },
+      };
+    case "oauth2":
+      return {
+        oauth2: {
+          accessToken: mustGet("CONFLUENCE_ACCESS_TOKEN"),
+        },
+      };
+    default:
+      throw new Error(`Unsupported CONFLUENCE_AUTH_MODE="${mode}"`);
+  }
 }
 
 module.exports = {
@@ -20,7 +46,7 @@ module.exports = {
     {
       path: "README.md",
       title: "[Markdown Confluence Sync] TypeScript",
-      id: process.env.CONFLUENCE_README_ID,
+      id: mustGet("CONFLUENCE_README_ID"),
       sync: true,
     },
     {
@@ -30,11 +56,11 @@ module.exports = {
     },
   ],
   confluence: {
-    url: process.env.CONFLUENCE_URL,
-    personalAccessToken: process.env.CONFLUENCE_PAT,
-    spaceKey: process.env.CONFLUENCE_SPACE_KEY,
-    rootPageId: process.env.CONFLUENCE_ROOT_PAGE_ID,
+    url: mustGet("CONFLUENCE_URL"),
+    authentication: resolveAuth(),
+    spaceKey: mustGet("CONFLUENCE_SPACE_KEY"),
+    rootPageId: mustGet("CONFLUENCE_ROOT_PAGE_ID"),
     rootPageName: "Cross",
   },
-  logLevel: "debug",
+  logLevel: process.env.LOG_LEVEL || "debug",
 };

@@ -7,12 +7,15 @@ import type {
   OptionDefinition,
 } from "@mocks-server/config";
 import type { LoggerInterface } from "@mocks-server/logger";
-import type { ConfluenceInputPage } from "@telefonica/confluence-sync";
+import {
+  ConfluenceAuth,
+  ConfluenceInputPage,
+} from "@telefonica/confluence-sync";
 
 import type { ModeOption } from "../MarkdownConfluenceSync.types";
 
 type UrlOptionValue = string;
-type PersonalAccessTokenOptionValue = string;
+type AuthorizationOptionValue = ConfluenceAuth;
 type SpaceKeyOptionValue = string;
 type RootPageIdOptionValue = string;
 type RootPageNameOptionValue = string;
@@ -28,7 +31,7 @@ declare global {
         /** Confluence URL */
         url?: UrlOptionValue;
         /** Confluence personal access token */
-        personalAccessToken?: PersonalAccessTokenOptionValue;
+        authorization?: AuthorizationOptionValue;
         /** Confluence space key */
         spaceKey?: SpaceKeyOptionValue;
         /** Confluence root page id */
@@ -47,8 +50,8 @@ declare global {
 }
 
 export type UrlOptionDefinition = OptionDefinition<UrlOptionValue>;
-export type PersonalAccessTokenOptionDefinition =
-  OptionDefinition<PersonalAccessTokenOptionValue>;
+export type AuthorizationOptionDefinition =
+  OptionDefinition<AuthorizationOptionValue>;
 export type SpaceKeyOptionDefinition = OptionDefinition<SpaceKeyOptionValue>;
 export type RootPageIdOptionDefinition =
   OptionDefinition<RootPageIdOptionValue>;
@@ -64,8 +67,8 @@ export type DryRunOptionDefinition = OptionDefinition<
 >;
 
 export type UrlOption = OptionInterfaceOfType<UrlOptionValue>;
-export type PersonalAccessTokenOption =
-  OptionInterfaceOfType<PersonalAccessTokenOptionValue>;
+export type AuthorizationOption =
+  OptionInterfaceOfType<AuthorizationOptionValue>;
 export type SpaceKeyOption = OptionInterfaceOfType<SpaceKeyOptionValue>;
 export type RootPageIdOption = OptionInterfaceOfType<RootPageIdOptionValue>;
 export type RootPageNameOption = OptionInterfaceOfType<RootPageNameOptionValue>;

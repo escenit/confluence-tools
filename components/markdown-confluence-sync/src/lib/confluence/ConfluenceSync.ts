@@ -20,8 +20,8 @@ import type {
   ConfluenceSyncPage,
   DryRunOption,
   DryRunOptionDefinition,
-  PersonalAccessTokenOption,
-  PersonalAccessTokenOptionDefinition,
+  AuthorizationOption,
+  AuthorizationOptionDefinition,
   RootPageIdOption,
   RootPageIdOptionDefinition,
   RootPageNameOption,
@@ -42,9 +42,9 @@ const urlOption: UrlOptionDefinition = {
   type: "string",
 };
 
-const personalAccessTokenOption: PersonalAccessTokenOptionDefinition = {
-  name: "personalAccessToken",
-  type: "string",
+const authorizationOption: AuthorizationOptionDefinition = {
+  name: "authorization",
+  type: "object",
 };
 
 const spaceKeyOption: SpaceKeyOptionDefinition = {
@@ -84,7 +84,7 @@ export const ConfluenceSync: ConfluenceSyncConstructor = class ConfluenceSync
   private _confluencePageTransformer: ConfluencePageTransformerInterface;
   private _confluenceSyncPages: ConfluenceSyncPagesInterface;
   private _urlOption: UrlOption;
-  private _personalAccessTokenOption: PersonalAccessTokenOption;
+  private _authorizationOption: AuthorizationOption;
   private _spaceKeyOption: SpaceKeyOption;
   private _rootPageIdOption: RootPageIdOption;
   private _rootPageNameOption: RootPageNameOption;
@@ -97,9 +97,9 @@ export const ConfluenceSync: ConfluenceSyncConstructor = class ConfluenceSync
 
   constructor({ config, logger, mode }: ConfluenceSyncOptions) {
     this._urlOption = config.addOption(urlOption) as UrlOption;
-    this._personalAccessTokenOption = config.addOption(
-      personalAccessTokenOption,
-    ) as PersonalAccessTokenOption;
+    this._authorizationOption = config.addOption(
+      authorizationOption,
+    ) as AuthorizationOption;
     this._spaceKeyOption = config.addOption(spaceKeyOption) as SpaceKeyOption;
     this._rootPageIdOption = config.addOption(
       rootPageIdOption,
@@ -152,9 +152,9 @@ export const ConfluenceSync: ConfluenceSyncConstructor = class ConfluenceSync
           "Confluence URL is required. Please set confluence.url option.",
         );
       }
-      if (!this._personalAccessTokenOption.value) {
+      if (!this._authorizationOption.value) {
         throw new Error(
-          "Confluence personal access token is required. Please set confluence.personalAccessToken option.",
+          "Confluence Authorization is required. Please set authorization option.",
         );
       }
       if (!this._spaceKeyOption.value) {
@@ -181,7 +181,7 @@ export const ConfluenceSync: ConfluenceSyncConstructor = class ConfluenceSync
 
       this._confluenceSyncPages = new ConfluenceSyncPages({
         url: this._urlOption.value,
-        personalAccessToken: this._personalAccessTokenOption.value,
+        authorization: this._authorizationOption.value,
         spaceId: this._spaceKeyOption.value,
         rootPageId: this._rootPageIdOption.value,
         logLevel: this._logger.level,
